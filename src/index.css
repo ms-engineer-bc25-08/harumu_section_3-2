@@ -1,0 +1,107 @@
+:root {
+    --bg: #0b0e14;
+    --panel: #111827;
+    --text: #e5e7eb;
+    --muted: #a3a3a3;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #60a5fa;
+    --border: #1f2937;
+    --card: #0f172a;
+  }
+  
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+    background: linear-gradient(180deg, var(--bg), #0e1320 60%);
+    color: var(--text);
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+  
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    overflow: hidden;
+  }
+  
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  
+  .table { width: 100%; border-collapse: collapse; }
+  .table th, .table td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .table th { text-align: left; color: var(--muted); font-weight: 600; }
+  
+  .badge {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted);
+  }
+  
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .col { flex: 1 1 320px; }
+  
+  .tot-income { color: var(--green); font-weight: 700; }
+  .tot-expense { color: var(--red); font-weight: 700; }
+  .tot-net { color: var(--blue); font-weight: 700; }
+  
+  .button {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1f2937; border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .button:hover { background: #111827; }
+  
+  .subtle { color: var(--muted); }
+  
+  .detail {
+    padding: 16px 24px; display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px;
+  }
+  .detail dt { color: var(--muted); }
+  .detail dd { margin: 0; }
+  
+  hr.sep { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+
+  /* カード：ふわっと浮く＋影 */
+.card {
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
+    border-color: #2b3545;
+  }
+  
+  /* ボタン：ちょい浮き */
+  .button {
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  }
+  .button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
+  .button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  /* 行ホバー（テーブル tr 用） */
+.table tr.hoverable-row {
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .table tr.hoverable-row:hover {
+    background: rgba(255,255,255,.03);
+  }
+  .table tr.hoverable-row:hover td {
+    border-bottom-color: #2b3545;
+  }
+  
+  
