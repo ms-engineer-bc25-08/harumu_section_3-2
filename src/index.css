@@ -1,5 +1,6 @@
+@import "tailwindcss";
 :root {
-    --bg: #0b0e14;
+    --bg: #0f131b;
     --panel: #111827;
     --text: #e5e7eb;
     --muted: #a3a3a3;
@@ -7,7 +8,7 @@
     --red: #ef4444;
     --blue: #60a5fa;
     --border: #1f2937;
-    --card: #0f172a;
+    --card: #131d34;
   }
   
   * { box-sizing: border-box; }
@@ -104,4 +105,12 @@
     border-bottom-color: #2b3545;
   }
   
-  
+  /* 入力欄を明るく読みやすく */
+.input {
+  @apply w-full max-w-xs px-3 py-2
+         bg-white text-gray-900
+         border border-gray-300 rounded-md shadow-sm
+         outline-none
+         focus:border-blue-400 focus:ring-2 focus:ring-blue-300
+         placeholder:text-gray-400;
+}

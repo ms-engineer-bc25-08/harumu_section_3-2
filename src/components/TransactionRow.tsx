@@ -15,7 +15,12 @@ export default function TransactionRow({ tx }: Props) {
       <Amount amount={tx.amount} type={tx.type} />
     </td>
     <td style={{ textAlign: "right" }}>
-      <Link className="button" to={`/tx/${tx.id}`}>詳細</Link>
+    <Link
+    className="button hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+    to={`/tx/${tx.id}`}
+    > 
+    詳細
+    </Link>
     </td>
   </tr>
   

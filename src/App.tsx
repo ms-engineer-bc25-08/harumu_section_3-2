@@ -22,6 +22,7 @@ export default function App() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageWrap><ListPage /></PageWrap>} />
+        <Route path="/tx/new" element={<PageWrap><DetailPage /></PageWrap>} /> {/* ←追加 */}
         <Route path="/tx/:id" element={<PageWrap><DetailPage /></PageWrap>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
